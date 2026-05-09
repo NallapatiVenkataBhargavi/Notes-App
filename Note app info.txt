@@ -1,0 +1,84 @@
+
+--------------------------------------------------------------------------
+Full- Stack (Note app) with MERN stack(React,node) and MongoDB
+---------------------------------------------------------------------------
+
+		******PROJECT STRUCTURE************
+		
+						
+						Notes/                          // Main project folder
+				├── frontend/                   // Frontend code
+				│   ├── node_modules/           // Dependencies for frontend
+				│   ├── public/                 // Public assets
+				│   │   └── //index.html          // HTML entry point
+				│   ├── src/                    // Source code for the frontend
+				│   │   ├── assets/             // Static assets (e.g., images, icons)
+				│   │   ├── components/         // Reusable React components
+				│   │   │   ├── Navbar.jsx      // Navbar component
+				│   │   │   ├── NoteCard.jsx    // NoteCard component
+				│   │   │   └── NoteModal.jsx   // NoteModal component
+				│   │   ├── context/            // Context API logic
+				│   │   │   └── ContextProvider.jsx // Auth and global state management
+				│   │   ├── pages/              // Pages for the app
+				│   │   │   ├── Home.jsx        // Home page
+				│   │   │   ├── Login.jsx       // Login page
+				│   │   │   └── Signup.jsx      // Signup page
+				│   │   ├── App.jsx             // Main React app component
+				│   │   ├── index.css           // Global CSS styles
+				│   │   └── main.jsx            // React entry point
+				│   ├── package.json            // Frontend dependencies
+				│   └── package-lock.json       // Lockfile for frontend dependencies
+				│
+				├── server/                     // Backend code
+				│   ├── db/                     // Database configuration
+				│   │   └── db.js               // MongoDB connection setup
+				│   ├── middleware/             // Middleware for the backend
+				│   │   └── middleware.js       // Authentication middleware
+				│   ├── models/                 // Database models
+				│   │   ├── Note.js             // Note schema
+				│   │   └── User.js             // User schema
+				│   ├── routes/                 // API routes
+				│   │   ├── auth.js             // Authentication routes
+				│   │   └── note.js             // Note-related routes
+				│   ├── node_modules/           // Dependencies for backend
+				│   ├── index.js                // Backend entry point
+				│   ├── package.json            // Backend dependencies
+				│   └── package-lock.json       // Lockfile for backend dependencies
+				│
+				└── README.md (optional)        // Project documentation
+
+
+
+1. install Node.js app in the pc and mongodb database
+2. open new window of vscode
+3. open the new terminal and create the project with the following commands
+		>>> npm create vite
+		>>> select project name(frontend),framework(React),variant (JS)
+		>>> cd frontend
+		>>> npm install
+		>>> npm run dev
+ now project is successfully created
+4.open tailwindcss for the attractive styling of the pages and concent
+		# open Docs for more information
+		# open installation and switch "Using PostCSS" 
+			>>>npm install -D tailwindcss postcss autoprefixer
+			>>>npx tailwindcss init -p  	
+		# content: [
+			"./index.html",
+			"./src/**/*.{js,ts,jsx,tsx}"], (update it in tailwind.config.js)
+		#   @tailwind base;
+			@tailwind components;
+			@tailwind utilities;	(paste these in src>index.css )
+5. create a new folder named notes and paste the frontend folder in the notes folder
+		other libraries installation:
+		>>> npm install react-toastify axios react-icons react-router-dom
+		#create a new folder server in the notes folder and open the another new terminal and run the following 
+		>>> cd server
+		>>> npm init -y
+		>>> npm install bcrypt cors express nodemon mongoose jsonwebtoken
+		#create index.js in server folder (automatically will be created in server>node_modules)
+6. To run the server we need to give the cmd >>> npm start
+7. Remove App.css from frontend>src>assets>App.css
+		
+		frontend: cd frontend -> npm run dev
+		backend: cd server   -> npm start

@@ -1,0 +1,178 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles for a modern look */
+body {
+    font-family: 'Inter', sans-serif; /* Using a modern sans-serif font, install if needed */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    background-color: #f8fafc; /* Light blue-gray background */
+    color: #334155; /* Slate-700 for main text */
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Custom styles for react-calendar */
+.react-calendar {
+    width: 100%;
+    max-width: 400px; /* Limit calendar width for better aesthetics */
+    border: none; /* Remove default border */
+    border-radius: 0.75rem; /* More rounded corners */
+    line-height: 1.5;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Subtle shadow */
+    padding: 1rem;
+}
+
+.react-calendar__navigation button {
+    color: #475569; /* Slate-600 */
+    font-weight: 600; /* Semi-bold */
+    padding: 0.5rem 0.75rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.react-calendar__navigation button:hover,
+.react-calendar__navigation button:focus {
+    background-color: #f1f5f9; /* Blue-gray-100 */
+    border-radius: 0.5rem;
+    outline: none;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+    color: #64748b; /* Slate-500 */
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    padding: 0.5rem 0;
+    abbr {
+        text-decoration: none;
+    }
+}
+
+.react-calendar__tile {
+    background: none;
+    border: none;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    outline: none;
+    position: relative; /* For dot indicators */
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.react-calendar__tile:disabled {
+    color: #cbd5e1; /* Slate-300 */
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+    background-color: #e2e8f0; /* Blue-gray-200 */
+}
+
+.react-calendar__tile--now {
+    background: #bfdbfe; /* Blue-200 */
+    font-weight: bold;
+    color: #1e40af; /* Blue-700 */
+}
+
+.react-calendar__tile--now:enabled:hover,
+.react-calendar__tile--now:enabled:focus {
+    background: #93c5fd; /* Blue-300 */
+}
+
+.react-calendar__tile--active {
+    background: #3b82f6 !important; /* Blue-500 */
+    color: white !important;
+    font-weight: bold;
+}
+
+.react-calendar__tile--active:enabled:hover,
+.react-calendar__tile--active:enabled:focus {
+    background: #2563eb !important; /* Blue-600 */
+}
+
+/* Custom indicators for notes on calendar */
+.react-calendar__tile.has-notes::after {
+    content: '';
+    position: absolute;
+    bottom: 0.15rem; /* Adjust position */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.4rem; /* Smaller dot */
+    height: 0.4rem; /* Smaller dot */
+    background-color: #10b981; /* Emerald-500 */
+    border-radius: 50%;
+}
+
+.react-calendar__tile.overdue-notes::after {
+    background-color: #ef4444; /* Red-500 */
+}
+
+.react-calendar__tile.due-soon-notes::after {
+    background-color: #f59e0b; /* Amber-500 */
+}
+
+/* Specific styles for the modal calendar to be compact */
+.NoteModal .react-calendar {
+    width: 100% !important; /* Override max-width for modal calendar */
+    max-width: none !important;
+    padding: 0.75rem !important; /* Smaller padding */
+    box-shadow: none !important; /* No shadow for the dropdown calendar */
+}
+
+/* General UI component enhancements */
+.btn-primary {
+    @apply bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-200 shadow-md;
+}
+.btn-secondary {
+    @apply bg-gray-200 text-gray-800 px-5 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors duration-200;
+}
+.btn-danger {
+    @apply bg-red-500 text-white px-5 py-2 rounded-lg font-medium hover:bg-red-600 transition-colors duration-200 shadow-md;
+}
+.btn-success {
+    @apply bg-green-500 text-white px-5 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors duration-200 shadow-md;
+}
+.btn-outline {
+    @apply border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors duration-200;
+}
+
+/* Input/Textarea general styling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    @apply block w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-200;
+}
+
+/* Specific for modal inputs */
+.NoteModal input, .NoteModal textarea {
+    @apply text-base; /* Ensure good readability */
+}
+
+/* Toastify styling */
+.Toastify__toast-container {
+    font-family: 'Inter', sans-serif;
+}
+.Toastify__toast--success {
+    background-color: #10b981 !important; /* Emerald-500 */
+    color: white !important;
+}
+.Toastify__toast--error {
+    background-color: #ef4444 !important; /* Red-500 */
+    color: white !important;
+}
